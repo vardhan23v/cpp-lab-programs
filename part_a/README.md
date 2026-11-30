@@ -20,4 +20,4 @@ g++ program_4_employee_array_of_objects.cpp -o program_4 && ./program_4
 g++ program_5_constructors_in_a_derived_class.cpp -o program_5 && ./program_5
 ```
 
-Full aim, explanations, sample outputs and viva points: [main README](../README.md).
+Full aim, explanations, sample outputs and viva points: [main README](../README.md). Quick revision: [Viva Quick Notes](../README.md#viva-quick-notes-all-syllabus-topics).

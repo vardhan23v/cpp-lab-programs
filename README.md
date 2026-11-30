@@ -12,6 +12,8 @@ Each program includes:
 - **Sample Input & Expected Output:** Realistic terminal I/O walkthroughs so you know exactly what prints on screen.
 - **Viva Questions & Key Takeaways:** Essential concepts frequently asked by examiners.
 
+A separate **[Viva Quick Notes](#viva-quick-notes-all-syllabus-topics)** section gives one-line answers for every CS3651-1 syllabus topic and all 10 experiments.
+
 ```
 cpp-lab-programs/
 ├── part_a/    → Programs 1–5 (Part A)
@@ -40,6 +42,7 @@ cpp-lab-programs/
 ### General
 11. [How to Compile and Run](#how-to-compile-and-run)
 12. [Quick Viva Cheat Sheet](#quick-viva-cheat-sheet)
+13. [Viva Quick Notes – All Syllabus Topics](#viva-quick-notes-all-syllabus-topics)
 
 ---
 
@@ -1267,6 +1270,172 @@ Part A covers Programs 1–5; Part B covers Programs 6–10.
 | B | **8. Student Hierarchy** | Hierarchical Inheritance | `medical : public student`, `engineering : public student` | What is the difference between hierarchical and multiple inheritance? |
 | B | **9. Shape Areas** | Virtual Functions & Abstract Class | `virtual void display_area() = 0;`, `shape *sptr` | What is the difference between a virtual function and a pure virtual function? |
 | B | **10. Complex Arithmetic** | Operator Overloading | `Complex operator+(Complex c)`, `c1 + c2` | Why must a binary operator overloaded as a member take one argument? |
+
+---
+
+## Viva Quick Notes (All Syllabus Topics)
+
+One-line answers for every topic in the **CS3651-1** syllabus, followed by a recap of all 10 lab experiments. Use this for last-minute revision; the full explanations are in the program sections above.
+
+### Principles of OOP
+- **Procedure-oriented programming** — Program is a set of functions; data is global and shared, so it is less secure.
+- **OOP paradigm** — Program is built from objects that bundle data and functions; data is hidden.
+- **Object** — A run-time instance of a class with its own state and behaviour.
+- **Class** — A user-defined blueprint (data + functions) from which objects are created.
+- **Data abstraction** — Exposing essential features and hiding the internal details.
+- **Encapsulation** — Wrapping data and functions into one unit (the class).
+- **Inheritance** — A derived class acquires properties of a base class, giving reuse.
+- **Polymorphism** — One name, many forms: overloading (compile time) and virtual functions (run time).
+- **Dynamic binding** — The function to run is decided at run time, not compile time.
+- **Message passing** — Objects communicate by calling each other's member functions.
+- **Benefits of OOP** — Reusability, data hiding, easier maintenance, modularity, real-world modelling.
+- **Applications of OOP** — Simulation, GUI, databases, AI, CAD/CAM, real-time and office-automation systems.
+- **Procedural vs OOP** — Procedural is top-down and function-centred; OOP is bottom-up and object-centred.
+- **Object-based vs object-oriented** — Object-based languages lack inheritance and dynamic binding; object-oriented ones have them.
+- **Access control** — `private`, `protected` and `public` decide who can see a member.
+
+### Beginning with C++
+- **What is C++** — Bjarne Stroustrup's object-oriented extension of C, originally "C with Classes".
+- **Structure of a program** — Include files, class declarations, member function definitions, then `main()`.
+- **Basic data types** — `int`, `char`, `float`, `double`, `bool`, `void` and `wchar_t`, with modifiers like `short` and `long`.
+- **Derived data types** — Arrays, functions, pointers, references and constants.
+- **User-defined data types** — `struct`, `union`, `enum` and `class`.
+- **Dynamic initialization** — Initializing a variable at run time, e.g. `int s = a + b;`.
+- **Reference variable** — An alias for an existing variable, declared with `&`, e.g. `int &r = x;`.
+- **Scope resolution operator `::`** — Accesses a global variable hidden by a local one, or defines a member function outside its class.
+- **Memory management operators** — `new` allocates and `delete` frees memory from the heap.
+- **Type cast operators** — Explicit conversion with `(type)x` or `static_cast`, `dynamic_cast`, `const_cast`, `reinterpret_cast`.
+- **Tokens and keywords** — Smallest program units: keywords, identifiers, constants, strings and operators.
+- **`cout`, `cin` and namespaces** — `cout <<` and `cin >>` do console I/O; `using namespace std;` brings the standard names into scope.
+- **Constants** — `const` makes a value read-only; it is preferred over `#define` as it is type-checked.
+- **`bool` type** — Holds `true` or `false`, stored as `1` or `0`.
+- **Call by value, reference, pointer** — Value copies the argument, while reference and pointer let the function change the original.
+- **Return by reference** — A function can return an alias, so a call like `fn() = 5;` can be assigned to.
+- **Implicit and explicit conversion** — The compiler promotes types automatically, while a cast forces the conversion yourself.
+- **`new` vs `malloc`** — `new` calls the constructor, returns the right pointer type and can be overloaded; `malloc` does none of these.
+- **Control structures** — `if-else`, `switch`, `for`, `while` and `do-while` control the flow of a program.
+
+### Functions in C++
+- **Function prototyping** — Declaring return type, name and parameters before use so the compiler can check calls.
+- **Inline function** — Compiler substitutes the body at each call to save call overhead; best for small functions.
+- **Default arguments** — Parameters given default values, used when the caller omits them; defaults go rightmost.
+- **Function overloading** — Same name with different parameter lists, resolved at compile time.
+- **Function overloading ambiguity** — If a call matches two overloads equally well, the compiler gives an ambiguity error.
+- **Overloading vs default arguments** — Both give flexible calls, but overloading allows different logic per signature.
+- **Inline limitations** — The compiler may ignore `inline` for loops, recursion, static variables or big bodies.
+- **Call stack and recursion** — A function may call itself; each call gets its own stack frame.
+- **Return type and overloading** — Return type alone cannot distinguish overloads; the parameters must differ.
+
+### Classes and Objects
+- **Specifying a class** — `class Name { private: ...; public: ...; };` with data members and member functions.
+- **Member functions** — Defined inside the class (implicitly inline) or outside using the `::` operator.
+- **Static data member** — One copy shared by all objects; must be defined outside the class.
+- **Static member function** — Can access only static members and is called as `Class::fn()` without an object.
+- **Array of objects** — Declare many objects like `Employee e[10];`; each element is a separate object.
+- **Objects as function arguments** — Pass by value (copy), by reference or by pointer, e.g. `Time add(Time t1, Time t2)`.
+- **Friend function** — A non-member function that can access private members; declared with the `friend` keyword.
+- **Returning objects** — A function can return an object by value, e.g. a new `Complex` holding the sum.
+- **Access specifiers** — `private` (default for class) hides data, `public` exposes the interface, `protected` allows derived access.
+- **Class vs struct** — Members of a `class` are private by default; members of a `struct` are public.
+- **Memory for objects** — Data members get separate memory per object; member functions are stored once and shared.
+- **Private member function** — A helper function callable only from inside the class.
+- **Const member function** — Declared with `const` after the parameter list and promises not to modify the object.
+- **Nested class** — A class defined inside another class, with its scope limited to the outer class.
+- **Friend class** — If class `A` is a friend of `B`, all member functions of `A` can access `B`'s private data.
+- **Properties of friend functions** — Not in the class scope, called without an object, and take objects as arguments.
+- **Local class** — A class defined inside a function and usable only there.
+
+### Constructors and Destructors
+- **Constructor** — Special function with the class name and no return type; auto-called when an object is created.
+- **Parameterized constructor** — Takes arguments so objects start with different values.
+- **Multiple constructors (overloading)** — Several constructors with different parameter lists in one class.
+- **Constructor with default arguments** — One constructor that works with zero, some or all arguments supplied.
+- **Copy constructor** — Initializes a new object from an existing one, with signature `X(const X &obj)`.
+- **Dynamic constructor** — Allocates memory with `new` inside the constructor, e.g. for strings of varying length.
+- **Destructor** — Named `~Class();`; auto-called when an object dies, used to release resources, and cannot be overloaded.
+- **Default constructor** — Takes no arguments; the compiler supplies one only if you define no constructor.
+- **Constructor properties** — Same name as class, no return type, usually public, and cannot be virtual or static.
+- **Initialization list** — Syntax `Class(int a) : x(a) { }` that initializes members before the body runs.
+- **When the copy constructor is called** — On initializing from another object, passing by value and returning by value.
+- **Shallow vs deep copy** — Shallow copies pointer addresses and risks double deletion, while deep copies the pointed-to data.
+- **Order of constructor and destructor calls** — Objects are constructed in order of declaration and destroyed in reverse.
+- **Implicit constructor call** — `Class obj(5);` calls it directly, while `Class obj = Class(5);` calls it explicitly.
+
+### Inheritance
+- **Introduction** — Creating new classes from existing ones to reuse code.
+- **Defining a derived class** — `class D : public B { ... };` with `public`, `protected` or `private` mode.
+- **Single inheritance** — One base class and one derived class.
+- **Protected access specifier** — Members are hidden from outside but accessible to derived classes.
+- **Multilevel inheritance** — A chain: `A` to `B` to `C`, where `C` inherits from `B` which inherits from `A`.
+- **Multiple inheritance** — One derived class has two or more base classes.
+- **Hierarchical inheritance** — Many derived classes share one base class.
+- **Hybrid inheritance** — A combination of two or more inheritance types.
+- **Virtual base class** — Declared with `virtual` so only one copy of the grandparent exists, solving the diamond problem.
+- **Abstract class** — A class with at least one pure virtual function; it cannot be instantiated.
+- **Constructors in derived classes** — Base constructor runs first, then derived; arguments are passed through the initialization list.
+- **Visibility modes** — `public` keeps base access levels, `protected` makes public members protected, `private` makes all private.
+- **Private members and inheritance** — Private base members are inherited but cannot be accessed directly by the derived class.
+- **Ambiguity in multiple inheritance** — Same member name in two bases needs `base::member` to resolve.
+- **Diamond problem** — Two paths to one grandparent give duplicate copies, fixed by virtual base classes.
+- **Order of constructors** — Base classes run first in the order they are listed, then the derived class.
+- **Order of destructors** — The derived destructor runs first, then base destructors in reverse order.
+- **Overriding vs overloading** — Overriding redefines a base function in a derived class; overloading uses different signatures in one scope.
+- **Why inheritance** — Code reuse, extensibility and a natural is-a relationship.
+
+### Operator Overloading and Type Conversions
+- **Defining operator overloading** — Giving an operator a new meaning for user types using `operator+` style functions.
+- **Overloading `++` and `--`** — `operator++()` is prefix and `operator++(int)` is postfix; the dummy `int` tells them apart.
+- **Rules for overloading** — Cannot overload `::`, `.`, `.*`, `?:`, `sizeof`; cannot create new operators or change precedence.
+- **Type conversions** — Basic to class via constructor, class to basic via an operator type function.
+- **Operator function forms** — Written as a member function or as a friend function.
+- **Unary operator overloading** — A member takes no arguments, e.g. `operator-()` for unary minus.
+- **Binary operator overloading** — A member takes one argument (the right operand), while a friend takes two.
+- **Member vs friend operator** — Left operand must be an object for a member; use a friend when it is a built-in type.
+- **Return type of `++` and `--`** — Prefix returns a reference to the updated object, postfix returns the old value as a copy.
+- **Class to class conversion** — Use a constructor in the destination class or a conversion operator in the source class.
+
+### Exception Handling
+- **Basics of exception handling** — Handles run-time errors (divide by zero, bad input) without crashing the program.
+- **Mechanism** — Risky code goes in `try`, `throw` raises the error, and `catch` handles it by type.
+- **Templates (in objectives)** — Generic functions and classes written once using `template<class T>`.
+- **`try` block** — Encloses the code that might throw an exception.
+- **`throw` statement** — Raises an exception of any type, such as `int`, `char*` or a class.
+- **`catch` block** — Handles an exception whose type matches its parameter.
+- **Multiple `catch` blocks** — Several handlers for different types; the first match runs.
+- **Catch-all handler** — `catch(...)` catches any type of exception.
+- **Rethrowing** — A bare `throw;` inside `catch` passes the exception to an outer handler.
+- **Uncaught exception** — If nothing matches, `terminate()` is called and the program aborts.
+- **Why exceptions over error codes** — They separate error handling from normal logic and cannot be silently ignored.
+
+### Pointers and Virtual Functions
+- **Pointer to object** — Holds an object's address and uses `->` to reach members, e.g. `p->show();`.
+- **`this` pointer** — Implicit pointer to the object that called the member function.
+- **Pointer to derived class** — A base pointer can point to a derived object but sees only base members unless they are virtual.
+- **Virtual function** — Declared with `virtual` in the base class so a base pointer calls the derived version at run time.
+- **Pure virtual function** — Declared as `virtual void f() = 0;` with no body, forcing derived classes to define it.
+- **Pointer to base class** — Base class pointer can hold the address of any derived object.
+- **Early vs late binding** — Early (static) binding is resolved at compile time; late (dynamic) binding is resolved at run time via `virtual`.
+- **Compile-time vs run-time polymorphism** — Overloading is compile time, while virtual functions give run time.
+- **`vtable` and `vptr`** — Each class with virtual functions has a table of function addresses, and each object holds a hidden pointer to it.
+- **Rules for virtual functions** — Must be members, cannot be static, and signatures must match in the derived class.
+- **Virtual destructor** — Needed so deleting a derived object through a base pointer runs the right destructor.
+- **Abstract class and pure virtual** — Defines an interface; derived classes must override all pure virtuals to be instantiable.
+- **Pointer to object array** — `p++` moves to the next object, and `p[i]` or `*(p+i)` reads an element.
+- **`new` with objects** — `Class *p = new Class(args);` allocates an object on the heap, and `delete p;` destroys it.
+
+### Lab Experiments – Part A
+- **Exp 1: BankAccount** — Class with name, account number and balance; functions to initialize, deposit, withdraw (check balance) and display.
+- **Exp 2: COMPLEX ADD** — Overloaded `ADD(int, Complex)` and `ADD(Complex, Complex)` written as friend functions returning a `Complex`.
+- **Exp 3: Time class** — Hours and minutes with a function taking `Time` objects as arguments and normalizing 60 minutes into 1 hour.
+- **Exp 4: Employee array** — `Eno`, `Ename` and salary; read `N` employees into an array of objects and print each.
+- **Exp 5: Derived constructors** — Base constructor takes a parameter, and the derived constructor passes it via an initialization list.
+
+### Lab Experiments – Part B
+- **Exp 6: Constructor overloading** — Class `sample` (`int`, `char`, `float`) with default, parameterized, copy and default-argument constructors.
+- **Exp 7: Dynamic constructor (`STRNG`)** — Allocate memory with `new` for the string, include display and concatenate two objects' strings, free it in the destructor.
+- **Exp 8: Hierarchical inheritance** — A base `Student` class with several derived classes, each displaying its own student details.
+- **Exp 9: Virtual `display_area()`** — Base `Shape` holds `x` and `y`; `Rectangle` gives `x*y` and `Triangle` gives `0.5*x*y` via a base pointer.
+- **Exp 10: Complex `+` and `-`** — Overload `operator+` and `operator-` on a `Complex` class with read and display functions.
 
 ---
 

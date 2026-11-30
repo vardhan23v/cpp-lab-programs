@@ -20,4 +20,4 @@ g++ program_9_virtual_function_shape.cpp -o program_9 && ./program_9
 g++ program_10_operator_overloading_complex.cpp -o program_10 && ./program_10
 ```
 
-Full aim, explanations, sample outputs and viva points: [main README](../README.md).
+Full aim, explanations, sample outputs and viva points: [main README](../README.md). Quick revision: [Viva Quick Notes](../README.md#viva-quick-notes-all-syllabus-topics).
