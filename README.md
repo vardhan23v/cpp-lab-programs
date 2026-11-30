@@ -1,31 +1,51 @@
-# C++ Programming Lab – 10 Programs: Code, Explanations & Expected Output
+# C++ Programming Lab – 10 Programs (Part A & Part B): Code, Explanations & Expected Output
 
-This repository documents the ten standard C++ Programming Laboratory programs. Each program includes:
+This repository documents the ten standard C++ Programming Laboratory programs, organized according to the **PC++ (CS3651-1) syllabus**:
+
+- **Part A – Programs 1–5:** Classes & objects, function overloading, friend functions, objects as arguments, arrays of objects, and constructors in inheritance.
+- **Part B – Programs 6–10:** Constructor overloading, copy/dynamic constructors, hierarchical inheritance, virtual & pure virtual functions, and operator overloading.
+
+Each program includes:
 - **Aim & Concept:** Core objective and OOP concept being demonstrated.
 - **Complete Formatted Source Code:** Clean, standard-compliant C++ code.
 - **Detailed Step-by-Step Explanation:** Line-by-line / section-by-section breakdown of logic, syntax, and execution flow.
 - **Sample Input & Expected Output:** Realistic terminal I/O walkthroughs so you know exactly what prints on screen.
 - **Viva Questions & Key Takeaways:** Essential concepts frequently asked by examiners.
 
+```
+cpp-lab-programs/
+├── part_a/    → Programs 1–5 (Part A)
+├── part_b/    → Programs 6–10 (Part B)
+└── README.md  → Full documentation
+```
+
 ---
 
 ## Table of Contents
+
+### Part A – Programs 1–5
 1. [Program 1: Bank Account (Class, Data Abstraction & Encapsulation)](#1-bank-account)
 2. [Program 2: Function Overloading and Friend Function (`COMPLEX` Addition)](#2-complex-number-function-overloading-and-friend-functions)
 3. [Program 3: Time Addition Using Objects as Arguments](#3-time-addition-objects-as-arguments)
 4. [Program 4: Array of Objects – Employee Details](#4-employee-array-of-objects)
 5. [Program 5: Multiple Inheritance (`Alpha`, `Beta`, `Gama` with Constructors)](#5-constructors-in-a-derived-class)
+
+### Part B – Programs 6–10
 6. [Program 6: Constructor Overloading (Default, Parameterized, Copy & Default Arguments)](#6-constructor-overloading)
 7. [Program 7: Dynamic Constructors and String Concatenation (`STRNG`)](#7-dynamic-constructor-and-string-concatenation)
 8. [Program 8: Hierarchical Inheritance (`STUDENT` → `MEDICAL`, `ENGINEERING`)](#8-hierarchical-inheritance)
 9. [Program 9: Virtual Functions and Abstract Class (`shape` → `triangle`, `rectangle`)](#9-virtual-functions-and-abstract-class)
 10. [Program 10: Operator Overloading – Binary `+` and `-` for Complex Numbers](#10-operator-overloading-for-complex-numbers)
+
+### General
 11. [How to Compile and Run](#how-to-compile-and-run)
 12. [Quick Viva Cheat Sheet](#quick-viva-cheat-sheet)
 
 ---
 
-## 1. Bank Account
+## Part A – Programs 1–5
+
+### 1. Bank Account
 
 **Aim:** Create a class to represent a bank account, read customer details, perform deposit and withdrawal operations with validation, and display the account balance.
 
@@ -145,7 +165,7 @@ Current Balance: 7000
 
 ---
 
-## 2. Complex Number: Function Overloading and Friend Functions
+### 2. Complex Number: Function Overloading and Friend Functions
 
 **Aim:** Perform addition of an integer to a complex number and addition of two complex numbers using non-member overloaded friend functions.
 
@@ -248,7 +268,7 @@ int main()
 
 ---
 
-## 3. Time Addition: Objects as Arguments
+### 3. Time Addition: Objects as Arguments
 
 **Aim:** Add two time values (in hours and minutes) by passing objects as arguments to a member function and handling the minutes-to-hours carryover.
 
@@ -326,7 +346,7 @@ Result: 9:20
 
 ---
 
-## 4. Employee: Array of Objects
+### 4. Employee: Array of Objects
 
 **Aim:** Define an `Employee` class and manage records for multiple employees using an array of objects.
 
@@ -418,7 +438,7 @@ Employee Salary: 62000
 
 ---
 
-## 5. Constructors in a Derived Class
+### 5. Constructors in a Derived Class
 
 **Aim:** Demonstrate multiple inheritance and passing arguments from a derived class constructor to base class parameterized constructors using an initialization list.
 
@@ -523,7 +543,9 @@ n3: 30
 
 ---
 
-## 6. Constructor Overloading
+## Part B – Programs 6–10
+
+### 6. Constructor Overloading
 
 **Aim:** Illustrate constructor overloading using default, parameterized, copy, and default-argument constructors within a single class.
 
@@ -634,7 +656,7 @@ f= 5.6
 
 ---
 
-## 7. Dynamic Constructor and String Concatenation
+### 7. Dynamic Constructor and String Concatenation
 
 **Aim:** Demonstrate dynamic memory allocation inside constructors (`new` operator) and perform string concatenation.
 
@@ -760,7 +782,7 @@ name= weldone
 
 ---
 
-## 8. Hierarchical Inheritance
+### 8. Hierarchical Inheritance
 
 **Aim:** Demonstrate hierarchical inheritance where a single base class (`student`) is inherited by multiple derived classes (`medical` and `engineering`).
 
@@ -919,7 +941,7 @@ Branch: CSE
 
 ---
 
-## 9. Virtual Functions and Abstract Class
+### 9. Virtual Functions and Abstract Class
 
 **Aim:** Create a base class `shape` that stores two `double` values and provides `get_data()` to initialize them and a virtual `display_area()` to compute and print the area. Derive `triangle` and `rectangle` from `shape` and redefine `display_area()` in each to compute the area of the respective figure.
 
@@ -1058,7 +1080,7 @@ Do you want to continue: n
 
 ---
 
-## 10. Operator Overloading for Complex Numbers
+### 10. Operator Overloading for Complex Numbers
 
 **Aim:** Overload the binary `+` and `-` operators to add and subtract two complex numbers, and define member functions to read and display complex objects.
 
@@ -1188,61 +1210,63 @@ g++ -std=c++11 <filename>.cpp -o <executable_name>
 ### Run Commands for Each Program
 1. **Program 1: Bank Account**
    ```bash
-   g++ program_1_bank_account.cpp -o program_1 && ./program_1
+   g++ part_a/program_1_bank_account.cpp -o program_1 && ./program_1
    ```
 2. **Program 2: Complex Number Addition (Friend Functions)**
    ```bash
-   g++ program_2_complex_number_function_overloading_and_friend_functions.cpp -o program_2 && ./program_2
+   g++ part_a/program_2_complex_number_function_overloading_and_friend_functions.cpp -o program_2 && ./program_2
    ```
 3. **Program 3: Time Addition (Objects as Arguments)**
    ```bash
-   g++ program_3_time_addition_objects_as_arguments.cpp -o program_3 && ./program_3
+   g++ part_a/program_3_time_addition_objects_as_arguments.cpp -o program_3 && ./program_3
    ```
 4. **Program 4: Employee Database (Array of Objects)**
    ```bash
-   g++ program_4_employee_array_of_objects.cpp -o program_4 && ./program_4
+   g++ part_a/program_4_employee_array_of_objects.cpp -o program_4 && ./program_4
    ```
 5. **Program 5: Constructors in Derived Classes (Multiple Inheritance)**
    ```bash
-   g++ program_5_constructors_in_a_derived_class.cpp -o program_5 && ./program_5
+   g++ part_a/program_5_constructors_in_a_derived_class.cpp -o program_5 && ./program_5
    ```
 6. **Program 6: Constructor Overloading**
    ```bash
-   g++ program_6_constructor_overloading.cpp -o program_6 && ./program_6
+   g++ part_b/program_6_constructor_overloading.cpp -o program_6 && ./program_6
    ```
 7. **Program 7: Dynamic Constructor and String Concatenation**
    ```bash
-   g++ program_7_dynamic_constructor_and_string_concatenation.cpp -o program_7 && ./program_7
+   g++ part_b/program_7_dynamic_constructor_and_string_concatenation.cpp -o program_7 && ./program_7
    ```
 8. **Program 8: Hierarchical Inheritance**
    ```bash
-   g++ program_8_hierarchical_inheritance.cpp -o program_8 && ./program_8
+   g++ part_b/program_8_hierarchical_inheritance.cpp -o program_8 && ./program_8
    ```
 9. **Program 9: Virtual Functions (Shape, Triangle, Rectangle)**
    ```bash
-   g++ program_9_virtual_function_shape.cpp -o program_9 && ./program_9
+   g++ part_b/program_9_virtual_function_shape.cpp -o program_9 && ./program_9
    ```
 10. **Program 10: Operator Overloading (Complex Numbers)**
    ```bash
-   g++ program_10_operator_overloading_complex.cpp -o program_10 && ./program_10
+   g++ part_b/program_10_operator_overloading_complex.cpp -o program_10 && ./program_10
    ```
 
 ---
 
 ## Quick Viva Cheat Sheet
 
-| Program | Core Concept | Key Syntax / Mechanism | Common Viva Question |
-|---|---|---|---|
-| **1. Bank Account** | Data Encapsulation & Abstraction | `class` with `private` members and `public` methods | Why are data members kept private? (Data security) |
-| **2. Complex Addition** | Friend Functions & Function Overloading | `friend COMPLEX ADD(...)` | Why is friend function used? (Access private data without member semantics) |
-| **3. Time Addition** | Objects as Arguments & Modulus Math | `t3.compute(t1, t2)` with `/ 60` and `% 60` | What is pass-by-value vs pass-by-reference? |
-| **4. Employee** | Array of Objects | `Employee e[10];` in loops | How is memory allocated for an array of objects? |
-| **5. Derived Constructors** | Multiple Inheritance & Init Lists | `Gama(...) : Alpha(x), Beta(y)` | What is the constructor execution order in multiple inheritance? |
-| **6. Overloading Constructors** | Default, Parameterized, Copy, Default Args | `sample(sample &s)`, `char y = 's'` | Why must copy constructor parameter be a reference? |
-| **7. Dynamic Constructor** | Dynamic Memory (`new`) & String Ops | `name = new char[len + 1];` | What happens if you forget `+ 1` in `new char[len + 1]`? |
-| **8. Student Hierarchy** | Hierarchical Inheritance | `medical : public student`, `engineering : public student` | What is the difference between hierarchical and multiple inheritance? |
-| **9. Shape Areas** | Virtual Functions & Abstract Class | `virtual void display_area() = 0;`, `shape *sptr` | What is the difference between a virtual function and a pure virtual function? |
-| **10. Complex Arithmetic** | Operator Overloading | `Complex operator+(Complex c)`, `c1 + c2` | Why must a binary operator overloaded as a member take one argument? |
+Part A covers Programs 1–5; Part B covers Programs 6–10.
+
+| Part | Program | Core Concept | Key Syntax / Mechanism | Common Viva Question |
+|---|---|---|---|---|
+| A | **1. Bank Account** | Data Encapsulation & Abstraction | `class` with `private` members and `public` methods | Why are data members kept private? (Data security) |
+| A | **2. Complex Addition** | Friend Functions & Function Overloading | `friend COMPLEX ADD(...)` | Why is friend function used? (Access private data without member semantics) |
+| A | **3. Time Addition** | Objects as Arguments & Modulus Math | `t3.compute(t1, t2)` with `/ 60` and `% 60` | What is pass-by-value vs pass-by-reference? |
+| A | **4. Employee** | Array of Objects | `Employee e[10];` in loops | How is memory allocated for an array of objects? |
+| A | **5. Derived Constructors** | Multiple Inheritance & Init Lists | `Gama(...) : Alpha(x), Beta(y)` | What is the constructor execution order in multiple inheritance? |
+| B | **6. Overloading Constructors** | Default, Parameterized, Copy, Default Args | `sample(sample &s)`, `char y = 's'` | Why must copy constructor parameter be a reference? |
+| B | **7. Dynamic Constructor** | Dynamic Memory (`new`) & String Ops | `name = new char[len + 1];` | What happens if you forget `+ 1` in `new char[len + 1]`? |
+| B | **8. Student Hierarchy** | Hierarchical Inheritance | `medical : public student`, `engineering : public student` | What is the difference between hierarchical and multiple inheritance? |
+| B | **9. Shape Areas** | Virtual Functions & Abstract Class | `virtual void display_area() = 0;`, `shape *sptr` | What is the difference between a virtual function and a pure virtual function? |
+| B | **10. Complex Arithmetic** | Operator Overloading | `Complex operator+(Complex c)`, `c1 + c2` | Why must a binary operator overloaded as a member take one argument? |
 
 ---
 
