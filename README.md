@@ -1,6 +1,6 @@
-# C++ Programming Lab – 8 Programs: Code, Explanations & Expected Output
+# C++ Programming Lab – 10 Programs: Code, Explanations & Expected Output
 
-This repository documents the eight standard C++ Programming Laboratory programs. Each program includes:
+This repository documents the ten standard C++ Programming Laboratory programs. Each program includes:
 - **Aim & Concept:** Core objective and OOP concept being demonstrated.
 - **Complete Formatted Source Code:** Clean, standard-compliant C++ code.
 - **Detailed Step-by-Step Explanation:** Line-by-line / section-by-section breakdown of logic, syntax, and execution flow.
@@ -18,8 +18,10 @@ This repository documents the eight standard C++ Programming Laboratory programs
 6. [Program 6: Constructor Overloading (Default, Parameterized, Copy & Default Arguments)](#6-constructor-overloading)
 7. [Program 7: Dynamic Constructors and String Concatenation (`STRNG`)](#7-dynamic-constructor-and-string-concatenation)
 8. [Program 8: Hierarchical Inheritance (`STUDENT` → `MEDICAL`, `ENGINEERING`)](#8-hierarchical-inheritance)
-9. [How to Compile and Run](#how-to-compile-and-run)
-10. [Quick Viva Cheat Sheet](#quick-viva-cheat-sheet)
+9. [Program 9: Virtual Functions and Abstract Class (`shape` → `triangle`, `rectangle`)](#9-virtual-functions-and-abstract-class)
+10. [Program 10: Operator Overloading – Binary `+` and `-` for Complex Numbers](#10-operator-overloading-for-complex-numbers)
+11. [How to Compile and Run](#how-to-compile-and-run)
+12. [Quick Viva Cheat Sheet](#quick-viva-cheat-sheet)
 
 ---
 
@@ -917,6 +919,259 @@ Branch: CSE
 
 ---
 
+## 9. Virtual Functions and Abstract Class
+
+**Aim:** Create a base class `shape` that stores two `double` values and provides `get_data()` to initialize them and a virtual `display_area()` to compute and print the area. Derive `triangle` and `rectangle` from `shape` and redefine `display_area()` in each to compute the area of the respective figure.
+
+### Source Code
+```cpp
+#include <iostream>
+using namespace std;
+
+class shape
+{
+public:
+    double x;
+    double y;
+
+    void get_data()
+    {
+        cout << "Enter the values: ";
+        cin >> x >> y;
+    }
+
+    virtual void display_area() = 0;
+};
+
+class triangle : public shape
+{
+public:
+    void display_area()
+    {
+        cout << "The area of the triangle is: " << endl;
+        cout << 0.5 * x * y << endl;
+    }
+};
+
+class rectangle : public shape
+{
+public:
+    void display_area()
+    {
+        cout << "The area of the rectangle is: " << endl;
+        cout << x * y << endl;
+    }
+};
+
+int main()
+{
+    int ch;
+    char c;
+
+    triangle tr;
+    rectangle re;
+    shape *sptr;
+
+    do
+    {
+        ch = 0;
+
+        cout << "Enter 1 for area of triangle, "
+             << "2 for area of rectangle: ";
+        cin >> ch;
+
+        switch(ch)
+        {
+            case 1:
+                sptr = &tr;
+                sptr->get_data();
+                sptr->display_area();
+                break;
+
+            case 2:
+                sptr = &re;
+                sptr->get_data();
+                sptr->display_area();
+                break;
+
+            default:
+                cout << "Choice mismatch" << endl;
+                break;
+        }
+
+        cout << "Do you want to continue: ";
+        cin >> c;
+
+    } while(c == 'Y' || c == 'y');
+
+    return 0;
+}
+```
+
+### Detailed Explanation
+1. **Base Class `shape`:**
+   - `x` and `y` are the two dimensions (base/height for a triangle, length/breadth for a rectangle).
+   - `get_data()` reads both values from the keyboard.
+   - `virtual void display_area() = 0;` declares a **pure virtual function**. The `= 0` means `shape` does not provide a body for this function, which makes `shape` an **abstract class** that cannot be instantiated.
+2. **Derived Classes `triangle` and `rectangle`:**
+   - Both inherit publicly from `shape`, so they receive `x`, `y`, and `get_data()`.
+   - Each supplies its own definition of `display_area()`:
+     - `triangle`: area = `0.5 * x * y`.
+     - `rectangle`: area = `x * y`.
+   - Providing a body for the pure virtual function in the derived class is called **overriding**, and it is what makes the derived classes concrete (instantiable).
+3. **Base Class Pointer and Runtime Polymorphism:**
+   - `shape *sptr;` can point to any object of a class derived from `shape`.
+   - `sptr = &tr;` or `sptr = &re;` stores the address of the chosen derived object.
+   - When `sptr->display_area()` is called, C++ uses the actual object type at runtime (dynamic binding via the virtual function table) and executes the `triangle` or `rectangle` version accordingly.
+   - `get_data()` is non-virtual, so it is resolved normally; it is inherited by both derived classes.
+4. **Menu-Driven Loop:**
+   - The `do-while` loop repeatedly asks for a choice (`1` for triangle, `2` for rectangle).
+   - `switch` assigns the correct object's address to `sptr`, reads the dimensions, and displays the area.
+   - Any other choice prints `"Choice mismatch"`.
+   - The loop continues only while the user enters `Y` or `y`.
+
+### Sample Input & Expected Output
+**Triangle:**
+```text
+Enter 1 for area of triangle, 2 for area of rectangle: 1
+Enter the values: 10 5
+The area of the triangle is:
+25
+Do you want to continue: n
+```
+
+**Rectangle:**
+```text
+Enter 1 for area of triangle, 2 for area of rectangle: 2
+Enter the values: 10 5
+The area of the rectangle is:
+50
+Do you want to continue: n
+```
+
+### Viva Points
+- **What is a virtual function?** A member function declared with the `virtual` keyword in the base class and redefined in derived classes, so the version called depends on the actual object type at runtime.
+- **What is a pure virtual function?** A virtual function declared with `= 0` and no definition in the base class; it forces derived classes to override it.
+- **What is an abstract class?** A class containing at least one pure virtual function. It cannot be instantiated directly, but pointers/references to it can be used.
+- **Why use a base class pointer?** It enables runtime polymorphism: one pointer type can invoke the correct overridden function for different derived objects.
+- **Virtual vs. non-virtual:** `display_area()` is bound at runtime (dynamic/late binding); `get_data()` is bound at compile time (static/early binding).
+
+---
+
+## 10. Operator Overloading for Complex Numbers
+
+**Aim:** Overload the binary `+` and `-` operators to add and subtract two complex numbers, and define member functions to read and display complex objects.
+
+### Source Code
+```cpp
+#include <iostream>
+using namespace std;
+
+class Complex
+{
+    int real;
+    float imag;
+
+public:
+    void read(int r, float i)
+    {
+        real = r;
+        imag = i;
+    }
+
+    void display()
+    {
+        cout << real << "+i" << imag << endl;
+    }
+
+    Complex operator+(Complex c)
+    {
+        Complex temp;
+
+        temp.real = real + c.real;
+        temp.imag = imag + c.imag;
+
+        return temp;
+    }
+
+    Complex operator-(Complex c)
+    {
+        Complex temp;
+
+        temp.real = real - c.real;
+        temp.imag = imag - c.imag;
+
+        return temp;
+    }
+};
+
+int main()
+{
+    Complex c1, c2, c3, c4;
+
+    c1.read(1, 1.4);
+    c2.read(3, 2.2);
+
+    cout << "C1: " << endl;
+    c1.display();
+
+    cout << "C2: " << endl;
+    c2.display();
+
+    c3 = c1 + c2;
+
+    cout << "C3: " << endl;
+    c3.display();
+
+    c4 = c2 - c1;
+
+    cout << "C4: " << endl;
+    c4.display();
+
+    return 0;
+}
+```
+
+### Detailed Explanation
+1. **Data Members:**
+   - `real` (integer part) and `imag` (imaginary part) are private, so they can only be accessed through member functions.
+   - A complex number is represented as `real + i imag`.
+2. **`read()` and `display()`:**
+   - `read(int r, float i)` assigns the supplied real and imaginary values to the object.
+   - `display()` prints the number in `a+ib` form, e.g., `1+i1.4`.
+3. **Overloading `+` (`operator+`):**
+   - `Complex operator+(Complex c)` is a member function, so the left operand is the calling object and the right operand is passed as `c`.
+   - It creates a local `temp` object, adds the corresponding parts (`real + c.real`, `imag + c.imag`), and returns `temp` by value.
+   - The expression `c1 + c2` is translated by the compiler into `c1.operator+(c2)`.
+4. **Overloading `-` (`operator-`):**
+   - Identical structure, but subtracts the components: `real - c.real` and `imag - c.imag`.
+   - `c2 - c1` becomes `c2.operator-(c1)`.
+5. **Execution Flow in `main()`:**
+   - `c1 = 1 + i1.4`, `c2 = 3 + i2.2`.
+   - `c3 = c1 + c2` gives `(1+3) + i(1.4+2.2) = 4 + i3.6`.
+   - `c4 = c2 - c1` gives `(3-1) + i(2.2-1.4) = 2 + i0.8`.
+
+### Expected Output
+```text
+C1:
+1+i1.4
+C2:
+3+i2.2
+C3:
+4+i3.6
+C4:
+2+i0.8
+```
+
+### Viva Points
+- **What is operator overloading?** Giving an existing operator an additional meaning when it is applied to objects of a user-defined class, without changing its original meaning for built-in types.
+- **Can all operators be overloaded?** No. `::`, `.`, `.*`, `?:`, `sizeof`, and a few others cannot be overloaded. Precedence, associativity, and arity cannot be changed.
+- **Member vs. friend function:** A binary operator overloaded as a member function takes one explicit argument (the right operand); overloaded as a friend/non-member function it takes two.
+- **Why return by value?** The result is a new complex number (`temp`), not a modification of either operand, so a new object is returned.
+- **Rule:** At least one operand must be of a user-defined type; overloading `+` for two `int`s is not allowed.
+
+---
+
 ## How to Compile and Run
 
 All programs can be compiled and executed using any standard C++ compiler, such as `g++` or `clang++`.
@@ -963,6 +1218,14 @@ g++ -std=c++11 <filename>.cpp -o <executable_name>
    ```bash
    g++ program_8_hierarchical_inheritance.cpp -o program_8 && ./program_8
    ```
+9. **Program 9: Virtual Functions (Shape, Triangle, Rectangle)**
+   ```bash
+   g++ program_9_virtual_function_shape.cpp -o program_9 && ./program_9
+   ```
+10. **Program 10: Operator Overloading (Complex Numbers)**
+   ```bash
+   g++ program_10_operator_overloading_complex.cpp -o program_10 && ./program_10
+   ```
 
 ---
 
@@ -978,6 +1241,8 @@ g++ -std=c++11 <filename>.cpp -o <executable_name>
 | **6. Overloading Constructors** | Default, Parameterized, Copy, Default Args | `sample(sample &s)`, `char y = 's'` | Why must copy constructor parameter be a reference? |
 | **7. Dynamic Constructor** | Dynamic Memory (`new`) & String Ops | `name = new char[len + 1];` | What happens if you forget `+ 1` in `new char[len + 1]`? |
 | **8. Student Hierarchy** | Hierarchical Inheritance | `medical : public student`, `engineering : public student` | What is the difference between hierarchical and multiple inheritance? |
+| **9. Shape Areas** | Virtual Functions & Abstract Class | `virtual void display_area() = 0;`, `shape *sptr` | What is the difference between a virtual function and a pure virtual function? |
+| **10. Complex Arithmetic** | Operator Overloading | `Complex operator+(Complex c)`, `c1 + c2` | Why must a binary operator overloaded as a member take one argument? |
 
 ---
 
